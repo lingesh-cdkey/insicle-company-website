@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" fill="none">
+  <rect width="1200" height="630" fill="#12304F" />
+  <mask id="ogMask">
+    <rect width="1200" height="630" fill="white" />
+    <rect x="438" y="218" width="11" height="60" rx="1" fill="black" />
+  </mask>
+
+  <text x="145" y="278" text-anchor="middle" fill="#FFFFFF" font-family="Inter, Arial, sans-serif" font-weight="400" font-size="82">I</text>
+  <text x="242" y="278" text-anchor="middle" fill="#FFFFFF" font-family="Inter, Arial, sans-serif" font-weight="400" font-size="82">N</text>
+  <text x="339" y="278" text-anchor="middle" fill="#FFFFFF" font-family="Inter, Arial, sans-serif" font-weight="400" font-size="82">S</text>
+  <path
+    mask="url(#ogMask)"
+    fill="#4DA3FF"
+    d="M460 174 L467 180 L474 171 L481 181 L491 175 L488 194 L452 298 L444 316 L435 324 L428 314 L419 322 L414 309 L405 315 L408 298 L444 194 L452 179 Z"
+  />
+  <text x="546" y="278" text-anchor="middle" fill="#FFFFFF" font-family="Inter, Arial, sans-serif" font-weight="400" font-size="82">C</text>
+  <text x="643" y="278" text-anchor="middle" fill="#FFFFFF" font-family="Inter, Arial, sans-serif" font-weight="400" font-size="82">L</text>
+  <text x="740" y="278" text-anchor="middle" fill="#FFFFFF" font-family="Inter, Arial, sans-serif" font-weight="400" font-size="82">E</text>
+
+  <text x="120" y="382" fill="#EAF3FF" font-family="Inter, Arial, sans-serif" font-weight="600" font-size="30">Innovative IT &amp; Digital Solutions That Drive Business Growth</text>
+  <text x="120" y="432" fill="#4DA3FF" font-family="Inter, Arial, sans-serif" font-weight="500" font-size="22">Web • Apps • AI • Cloud • Enterprise SaaS — Chennai, India</text>
+</svg>

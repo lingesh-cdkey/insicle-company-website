@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://insicle.com/</loc><priority>1.0</priority></url>
+  <url><loc>https://insicle.com/about</loc><priority>0.8</priority></url>
+  <url><loc>https://insicle.com/services</loc><priority>0.9</priority></url>
+  <url><loc>https://insicle.com/services/web-development</loc><priority>0.8</priority></url>
+  <url><loc>https://insicle.com/services/app-development</loc><priority>0.8</priority></url>
+  <url><loc>https://insicle.com/services/mobile-apps</loc><priority>0.8</priority></url>
+  <url><loc>https://insicle.com/services/ai-solutions</loc><priority>0.8</priority></url>
+  <url><loc>https://insicle.com/services/business-intelligence</loc><priority>0.8</priority></url>
+  <url><loc>https://insicle.com/services/digital-marketing</loc><priority>0.8</priority></url>
+  <url><loc>https://insicle.com/services/implementation-integration</loc><priority>0.8</priority></url>
+  <url><loc>https://insicle.com/services/recruitment-outsourcing</loc><priority>0.8</priority></url>
+  <url><loc>https://insicle.com/products</loc><priority>0.9</priority></url>
+  <url><loc>https://insicle.com/products/crm</loc><priority>0.8</priority></url>
+  <url><loc>https://insicle.com/products/hrm</loc><priority>0.8</priority></url>
+  <url><loc>https://insicle.com/products/help-desk</loc><priority>0.8</priority></url>
+  <url><loc>https://insicle.com/products/accounting</loc><priority>0.8</priority></url>
+  <url><loc>https://insicle.com/careers</loc><priority>0.8</priority></url>
+  <url><loc>https://insicle.com/blog</loc><priority>0.8</priority></url>
+  <url><loc>https://insicle.com/blog/scaling-enterprise-web-apps-with-react-and-clean-architecture</loc><priority>0.7</priority></url>
+  <url><loc>https://insicle.com/blog/practical-ai-automation-for-indian-smes-and-enterprises</loc><priority>0.7</priority></url>
+  <url><loc>https://insicle.com/blog/unified-bi-dashboards-replacing-spreadsheet-chaos</loc><priority>0.7</priority></url>
+  <url><loc>https://insicle.com/blog/choosing-between-native-and-cross-platform-mobile-apps</loc><priority>0.7</priority></url>
+  <url><loc>https://insicle.com/contact</loc><priority>0.9</priority></url>
+  <url><loc>https://insicle.com/privacy-policy</loc><priority>0.4</priority></url>
+  <url><loc>https://insicle.com/terms</loc><priority>0.4</priority></url>
+</urlset>
