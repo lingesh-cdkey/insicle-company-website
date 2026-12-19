@@ -282,7 +282,7 @@ export default function CareersPage() {
                     <div>
                       <div className="flex items-center justify-between gap-2 mb-4">
                         <span
-                          className={`text-[11px] font-heading font-semibold px-3 py-1 rounded-full ${
+                          className={`text-xs font-heading font-semibold px-3 py-1 rounded-full ${
                             job.type === 'Internship'
                               ? 'bg-ice text-royal border border-sky/30 dark:bg-navy-light dark:text-sky'
                               : 'bg-navy text-white'
@@ -306,7 +306,7 @@ export default function CareersPage() {
                         {job.skills?.slice(0, 4).map((skill) => (
                           <span
                             key={skill}
-                            className="text-[11px] px-2.5 py-1 rounded-lg bg-ice/70 text-navy dark:bg-navy-light dark:text-ice"
+                            className="text-xs px-2.5 py-1 rounded-lg bg-ice/70 text-navy dark:bg-navy-light dark:text-ice"
                           >
                             {skill}
                           </span>

@@ -1,5 +1,6 @@
-import React from 'react';
+import React, { useRef } from 'react';
 import { Link } from 'react-router-dom';
+import { motion, useScroll, useTransform } from 'framer-motion';
 import CountUp from 'react-countup';
 import { FiArrowRight, FiCheck } from 'react-icons/fi';
 import Reveal from '../common/Reveal';
@@ -14,52 +15,70 @@ const FEATURE_CHIPS = [
 ];
 
 export default function AboutPreviewSection() {
+  const sectionRef = useRef(null);
+  const { scrollYProgress } = useScroll({
+    target: sectionRef,
+    offset: ['start end', 'end start'],
+  });
+  const leftCardY = useTransform(scrollYProgress, [0, 1], [24, -24]);
+  const rightCardY = useTransform(scrollYProgress, [0, 1], [-16, 26]);
+  const statTileY = useTransform(scrollYProgress, [0, 1], [18, -18]);
+
   return (
-    <section className="section-padding bg-ice dark:bg-navy border-y border-navy/10 dark:border-sky/15">
+    <section
+      ref={sectionRef}
+      className="section-padding bg-ice dark:bg-navy border-y border-sky/25 dark:border-sky/15 overflow-hidden"
+    >
       <div className="container-shell grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-        {/* Left Overlapping Two-Photo Collage + Royal Blue Stat Tile */}
-        <Reveal className="lg:col-span-6">
-          <div className="relative max-w-lg mx-auto lg:mx-0 pb-12 sm:pb-16">
+        {/* Left Overlapping Two-Photo Collage with Scroll Parallax */}
+        <Reveal direction="right" className="lg:col-span-6">
+          <div className="relative max-w-lg mx-auto lg:mx-0 pb-14 sm:pb-16">
             <div className="grid grid-cols-12 gap-4 items-start">
-              {/* Left Office Collaboration Frame */}
-              <div className="col-span-6 rounded-2xl overflow-hidden bg-white border border-navy/10 aspect-[4/5] shadow-sm dark:bg-navy-deep">
+              <motion.div
+                style={{ y: leftCardY }}
+                className="col-span-6 rounded-2xl overflow-hidden bg-white border-2 border-white aspect-[4/5] shadow-blue-md dark:bg-navy-deep"
+              >
                 <PortraitFrame
                   src="/images/about-collab.jpg"
                   alt="INSICLE engineers collaborating in Chennai"
                   className="w-full h-full object-cover"
                 />
-              </div>
+              </motion.div>
 
-              {/* Right Consultant Laptop Frame */}
-              <div className="col-span-6 mt-8 rounded-2xl overflow-hidden bg-gradient-to-br from-royal to-sky aspect-[4/5] shadow-sm">
+              <motion.div
+                style={{ y: rightCardY }}
+                className="col-span-6 mt-8 rounded-2xl overflow-hidden bg-gradient-to-br from-royal to-sky border-2 border-white aspect-[4/5] shadow-blue-md"
+              >
                 <PortraitFrame
                   src="/images/about-consultant.jpg"
                   alt="INSICLE solutions consultant with laptop"
                   className="w-full h-full object-cover object-top"
                 />
-              </div>
+              </motion.div>
             </div>
 
-            {/* Overlapping Royal Blue Stat Tile */}
-            <div className="absolute bottom-0 left-1/4 sm:left-[22%] w-48 sm:w-52 rounded-2xl bg-royal text-white p-6 shadow-md text-center">
+            <motion.div
+              style={{ y: statTileY }}
+              className="absolute bottom-0 left-1/4 sm:left-[22%] w-52 rounded-2xl bg-blue-gradient text-white p-6 shadow-blue-lg text-center border border-sky/30"
+            >
               <p className="text-3xl font-heading font-bold">
                 <CountUp end={180} duration={2} enableScrollSpy scrollSpyOnce />+
               </p>
               <p className="text-xs text-ice mt-1 leading-snug">
                 Projects Delivered Across Web, Cloud &amp; AI
               </p>
-            </div>
+            </motion.div>
           </div>
         </Reveal>
 
         {/* Right Narrative + Counters */}
-        <Reveal delay={0.08} className="lg:col-span-6 space-y-6">
-          <p className="text-xs font-heading font-semibold uppercase tracking-[0.18em] text-royal dark:text-sky">
-            About INSICLE
+        <Reveal direction="left" delay={0.1} className="lg:col-span-6 space-y-6">
+          <p className="font-mono text-xs uppercase tracking-[0.2em] text-royal dark:text-sky">
+            02 / About INSICLE
           </p>
 
-          <h2 className="text-3xl sm:text-4xl font-heading font-bold text-navy dark:text-white leading-tight">
-            Engineering Discipline Meets Measurable Outcomes
+          <h2 className="text-3xl sm:text-4xl font-heading font-bold tracking-[-0.02em] text-navy dark:text-white leading-tight">
+            Engineering <span className="font-serif italic font-normal text-royal dark:text-sky">Discipline</span> Meets Measurable Outcomes
           </h2>
 
           <p className="text-base text-brand-text dark:text-ice/80 leading-relaxed">
@@ -70,7 +89,10 @@ export default function AboutPreviewSection() {
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
             {FEATURE_CHIPS.map((chip) => (
-              <div key={chip} className="flex items-center gap-2.5 text-sm font-medium text-navy dark:text-ice">
+              <div
+                key={chip}
+                className="flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl bg-white border border-sky/25 text-sm font-medium text-navy shadow-blue-sm dark:bg-navy-deep dark:text-ice"
+              >
                 <FiCheck className="w-4 h-4 text-royal dark:text-sky shrink-0" />
                 <span>{chip}</span>
               </div>
@@ -81,19 +103,19 @@ export default function AboutPreviewSection() {
             {siteConfig.stats.map((stat) => (
               <div
                 key={stat.label}
-                className="rounded-xl bg-white border border-navy/10 p-4 text-center dark:bg-navy-deep dark:border-sky/20"
+                className="rounded-xl bg-navy text-white p-4 text-center shadow-blue-sm border border-sky/20"
               >
-                <div className="text-2xl font-heading font-bold text-navy dark:text-white">
+                <div className="text-2xl font-heading font-bold">
                   <CountUp end={stat.value} duration={2} enableScrollSpy scrollSpyOnce />
-                  <span className="text-royal dark:text-sky">{stat.suffix}</span>
+                  <span className="text-sky">{stat.suffix}</span>
                 </div>
-                <p className="text-[11px] text-brand-text dark:text-ice/75 mt-1">{stat.label}</p>
+                <p className="text-xs text-ice/80 mt-1">{stat.label}</p>
               </div>
             ))}
           </div>
 
           <div className="pt-2">
-            <Link to="/about" className="btn-primary">
+            <Link to="/about" className="btn-primary bg-blue-gradient shadow-blue-sm">
               <span>About Our Company</span>
               <FiArrowRight className="w-4 h-4" />
             </Link>

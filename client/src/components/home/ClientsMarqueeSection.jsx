@@ -7,8 +7,8 @@ export default function ClientsMarqueeSection() {
   return (
     <section className="py-12 bg-ice/60 dark:bg-navy border-t border-navy/10 dark:border-sky/15 overflow-hidden">
       <div className="container-shell mb-6">
-        <p className="text-center text-xs font-heading font-semibold uppercase tracking-[0.2em] text-brand-text dark:text-sky">
-          Trusted by Growing Teams
+        <p className="text-center font-mono text-xs uppercase tracking-[0.2em] text-brand-text dark:text-sky">
+          // Trusted by Growing Teams
         </p>
       </div>
 

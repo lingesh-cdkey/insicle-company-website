@@ -30,11 +30,11 @@ export default function PageHero({ badge, title, subtitle, breadcrumbs = [] }) {
         )}
 
         {badge && (
-          <p className="text-xs font-heading font-semibold uppercase tracking-[0.18em] text-royal dark:text-sky mb-3">
-            {badge}
+          <p className="font-mono text-xs uppercase tracking-[0.2em] text-royal dark:text-sky mb-3">
+            // {badge}
           </p>
         )}
-        <h1 className="text-3xl sm:text-5xl font-heading font-bold text-navy dark:text-white leading-tight">
+        <h1 className="text-3xl sm:text-5xl font-heading font-bold tracking-[-0.03em] text-navy dark:text-white leading-tight">
           {title}
         </h1>
         {subtitle && (

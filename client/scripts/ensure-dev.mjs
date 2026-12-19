@@ -18,19 +18,30 @@ function isPortOpen(port, host) {
   });
 }
 
-const alreadyRunning = await isPortOpen(PORT, HOST);
+console.log('Starting INSICLE client...');
 
-if (alreadyRunning) {
-  console.log('Starting INSICLE client check: already running');
-  console.log(`  Local:   http://localhost:${PORT}/`);
+if (await isPortOpen(PORT, HOST)) {
+  console.log(`INSICLE_VITE_READY http://${HOST}:${PORT}/`);
   process.exit(0);
 }
 
-console.log('Starting INSICLE client dev server...');
-const viteBin = process.platform === 'win32' ? 'npx.cmd' : 'npx';
-const child = spawn(viteBin, ['vite', '--port', String(PORT), '--host', HOST], {
-  stdio: 'inherit',
-  shell: process.platform === 'win32',
-});
+const child = spawn(
+  process.execPath,
+  ['./node_modules/vite/bin/vite.js', '--port', String(PORT), '--host', HOST],
+  {
+    stdio: 'inherit',
+    env: { ...process.env, FORCE_COLOR: '0', NO_COLOR: '1' },
+  }
+);
 
-child.on('exit', (code) => process.exit(code ?? 0));
+const timer = setInterval(async () => {
+  if (await isPortOpen(PORT, HOST)) {
+    clearInterval(timer);
+    console.log(`INSICLE_VITE_READY http://${HOST}:${PORT}/`);
+  }
+}, 250);
+
+child.on('exit', (code) => {
+  clearInterval(timer);
+  process.exit(code ?? 0);
+});

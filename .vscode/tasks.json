@@ -18,7 +18,7 @@
         "background": {
           "activeOnStart": true,
           "beginsPattern": "Starting INSICLE client",
-          "endsPattern": "Local:\\s+http://localhost:5173"
+          "endsPattern": "INSICLE_VITE_READY"
         }
       },
       "presentation": {

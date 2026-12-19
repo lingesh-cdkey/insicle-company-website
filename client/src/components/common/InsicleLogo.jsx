@@ -4,7 +4,7 @@ import React, { useId } from 'react';
  * INSICLE Wordmark Logo
  * Uniformly spaced geometric uppercase "I N S [brush-slash I] C L E".
  */
-export default function InsicleLogo({ variant = 'dark', className = 'h-8 w-auto' }) {
+export default function InsicleLogo({ variant = 'dark', className = 'h-12 w-auto' }) {
   const uid = useId().replace(/:/g, '');
   const maskId = `insicleBrushMask-${uid}`;
 

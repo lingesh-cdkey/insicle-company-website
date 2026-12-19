@@ -42,7 +42,7 @@ export default function ServicesPage() {
                       {service.techStack.slice(0, 3).map((tech) => (
                         <span
                           key={tech}
-                          className="text-[11px] font-medium px-2.5 py-1 rounded-lg bg-ice/70 text-navy dark:bg-navy-light dark:text-sky"
+                          className="text-xs font-medium px-2.5 py-1 rounded-lg bg-ice/70 text-navy dark:bg-navy-light dark:text-sky"
                         >
                           {tech}
                         </span>

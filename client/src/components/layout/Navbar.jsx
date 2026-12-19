@@ -69,14 +69,14 @@ export default function Navbar({ onOpenDemo }) {
           : 'bg-white/95 border-b border-ice dark:bg-navy dark:border-navy-light'
       }`}
     >
-      <nav className="container-shell flex items-center justify-between h-[74px]" aria-label="Main Navigation">
+      <nav className="container-shell flex items-center justify-between h-[78px]" aria-label="Main Navigation">
         {/* Brand Logo */}
         <Link
           to="/"
           className="flex items-center shrink-0 rounded-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-royal"
           aria-label="INSICLE Home"
         >
-          <InsicleLogo variant={isDark ? 'light' : 'dark'} className="h-9 w-auto" />
+          <InsicleLogo variant={isDark ? 'light' : 'dark'} className="h-12 sm:h-[52px] w-auto" />
         </Link>
 
         {/* Desktop Links */}

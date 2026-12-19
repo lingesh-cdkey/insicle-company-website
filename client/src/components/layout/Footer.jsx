@@ -30,7 +30,7 @@ export default function Footer({ onOpenDemo }) {
           {/* Brand Column */}
           <div className="space-y-4">
             <Link to="/" aria-label="INSICLE Home" className="inline-block">
-              <InsicleLogo variant="light" className="h-9 w-auto" />
+              <InsicleLogo variant="light" className="h-12 sm:h-14 w-auto" />
             </Link>
             <p className="text-sm leading-relaxed text-ice/80">{siteConfig.company.shortBlurb}</p>
             <div className="flex items-center gap-3 pt-1">
